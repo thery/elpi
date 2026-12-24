@@ -6,6 +6,11 @@
   - Change: `<`, `>`, `=<` and `>=` also compare two opaque data of the same
     type (other than int, float and string), with the `compare` of the
     declaration of their type
+- Type checker:
+  - Change: when several types of an overloaded symbol match (e.g. the
+    polymorphic `-` and the variant of `-` of a plugin), the only
+    monomorphic one is chosen if the types of the arguments are known, the
+    only polymorphic one otherwise; it used to be an error
 
 # v4.1.3 (december 2026)
 

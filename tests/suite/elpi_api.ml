@@ -113,6 +113,12 @@ let () = declare "cdata_compare"
   ~expectation:Test.(SuccessOutput (Str.regexp_string "cdata compare ok"))
   ()
 
+let () = declare "overload_mono"
+  ~source_dune:"overload_mono.exe"
+  ~description:"a monomorphic variant of an operator wins over the polymorphic one, when the arguments have known types"
+  ~expectation:Test.(SuccessOutput (Str.regexp_string "overload ok"))
+  ()
+
 let () = declare "late_globals"
   ~source_dune:"late_globals.exe"
   ~description:"global symbols, data types (also parametric), calc operations and builtins declared after Setup.init"

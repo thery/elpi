@@ -28,3 +28,4 @@
 (executable (name late_globals) (modules late_globals) (libraries sepcomp str))
 (executable (name plugins) (modules plugins) (libraries elpi str))
 (executable (name cdata_compare) (modules cdata_compare) (libraries sepcomp))
+(executable (name overload_mono) (modules overload_mono) (libraries sepcomp))

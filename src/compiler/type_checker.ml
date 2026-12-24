@@ -726,7 +726,20 @@ let checker ?errs ~type_abbrevs ~kinds ~types:env ~unknown ?(global_auto_spill=f
       assert(unify ul ur);
       resolve_gid ~loc id cid t tya;
       rebuild_orig orig args, []
-  | l -> error_overloaded_app_ambiguous ~valid_mode ~loc c args ~ety (List.map fst l)
+  | l ->
+      (* several types match, e.g. the polymorphic (-) of the builtins and
+         the variant of (-) on the type of a plugin: when the types of the
+         arguments are known (no type variable) the only monomorphic type
+         wins, otherwise the only polymorphic one (the choice made before
+         the plugin added its variant) *)
+      let ground t = fst (TypeAssignment.vars_of (TypeAssignment.Val t)) = [] in
+      let known = List.for_all ground targs in
+      match List.filter (fun ((_,t),_) -> ground t = known) l with
+      | [(id,t),(ul,ur)] ->
+          assert(unify ul ur);
+          resolve_gid ~loc id cid t tya;
+          rebuild_orig orig args, []
+      | _ -> error_overloaded_app_ambiguous ~valid_mode ~loc c args ~ety (List.map fst l)
 
   and infer_mode ctx m { loc; it } =
     match it with
