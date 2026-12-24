@@ -11,3 +11,5 @@
 (package (name elpi-lsp))
 
 (package (name elpi-json))
+
+(package (name elpi-bignum))

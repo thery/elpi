@@ -1,0 +1,21 @@
+X is num 1 / num 0 --> elpi-bignum: /: division by 0
+X is num 1 div num 0 --> elpi-bignum: div: division by 0
+X is num "1/2" mod num 0 --> elpi-bignum: mod: division by 0
+X is pow (num 0) -1 --> elpi-bignum: pow: division by 0
+X is num "12a" --> elpi-bignum: not a number: 12a
+X is num "1/0" --> elpi-bignum: denominator 0: 1/0
+X is num "0x10" --> elpi-bignum: not a number: 0x10
+X is num "" --> elpi-bignum: not a number: 
+X is gcd (num "1/2") (num 1) --> elpi-bignum: gcd: not an integer: 1/2
+X is num_to_int (num "3/2") --> elpi-bignum: num_to_int: not an int: 3/2
+X is num_to_int (pow (num 2) 70) --> elpi-bignum: num_to_int: not an int: 1180591620717411303424
+X is sqrt (num -4) --> elpi-bignum: sqrt: negative: -4
+X is sqrt (num "1/2") --> elpi-bignum: sqrt: not an integer: 1/2
+X is float_to_num (1.0 / 0.0) --> elpi-bignum: float_to_num: not a finite float: inf
+X is tdiv (num 1) (num 0) --> elpi-bignum: tdiv: division by 0
+X is num 1 + 2 --> Typechecker: + is overloaded but none of its types matches:
+  num -> int -> A
+Its types are:
+  int -> int -> int, 
+  float -> float -> float, 
+  num -> num -> num

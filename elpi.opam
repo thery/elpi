@@ -25,6 +25,7 @@ depends: [
   "cmdliner"  {with-test & >= "2.0"}
   "fileutils" {with-test}
   "yojson" {with-test}
+  "zarith" {with-test}
   "dune" {>= "3.17"}
   "ocamlfind" {>= "1.9"}
   "conf-time" {with-test}

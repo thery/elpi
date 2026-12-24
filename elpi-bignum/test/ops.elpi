@@ -1,0 +1,105 @@
+% The operations of elpi-bignum, each checked against its expected value.
+% The output is the same on every build of Elpi (native, JavaScript,
+% WebAssembly): no int here needs more than 31 bits.
+accumulate "+elpi-bignum".
+
+% check Name X Expected: X is the num whose decimal form is Expected
+func check string, num, string.
+check Name X E :- S is num_to_string X,
+  if (S = E) (print Name "=" S) (print "FAILED" Name ": got" S "expected" E, fail).
+
+func check-int string, int, int.
+check-int Name X E :- if (X = E) (print Name "=" X) (print "FAILED" Name ": got" X "expected" E, fail).
+
+func fact int -> num.
+fact 0 X :- !, X is num 1.
+fact N X :- M is N - 1, fact M Y, X is Y * num N.
+
+main :-
+  % conversions and normal form
+  check "num 42" (num 42) "42",
+  check "num \"-12\"" (num "-12") "-12",
+  check "num \"+12\"" (num "+12") "12",
+  check "num \"6/-4\"" {calc (num "6" / num "-4")} "-3/2",
+  check "num \"10/4\"" (num "10/4") "5/2",
+  check "num \"-0/7\"" (num "-0/7") "0",
+  check "num \"00012/0003\"" (num "00012/0003") "4",
+  check "big" (num "123456789012345678901234567890") "123456789012345678901234567890",
+  check-int "num_to_int" {calc (num_to_int (num "-1073741823"))} -1073741823,
+  % arithmetic
+  check "+" {calc (num "1/2" + num "1/3")} "5/6",
+  check "-" {calc (num "1/2" - num "1/3")} "1/6",
+  check "*" {calc (num "2/3" * num "9/4")} "3/2",
+  check "/" {calc (num "2/3" / num "4/9")} "3/2",
+  check "~" {calc (~ (num "2/3"))} "-2/3",
+  check "abs" {calc (abs (num "-2/3"))} "2/3",
+  check "min" {calc (min (num "1/3") (num "1/4"))} "1/4",
+  check "max" {calc (max (num "1/3") (num "1/4"))} "1/3",
+  check "50!" {fact 50} "30414093201713378043612608166064768844377641568960512000000000000",
+  check "2^100" {calc (pow (num 2) 100)} "1267650600228229401496703205376",
+  check "(-2/3)^3" {calc (pow (num "-2/3") 3)} "-8/27",
+  check "(2/3)^-2" {calc (pow (num "2/3") -2)} "9/4",
+  check "0^0" {calc (pow (num 0) 0)} "1",
+  % Euclidean division: 0 =< mod < |divisor|, as Num's quo_num and mod_num
+  check "7 div -2" {calc (num 7 div num -2)} "-3",
+  check "7 mod -2" {calc (num 7 mod num -2)} "1",
+  check "-7 div 2" {calc (num -7 div num 2)} "-4",
+  check "-7 mod 2" {calc (num -7 mod num 2)} "1",
+  check "-7 div -2" {calc (num -7 div num -2)} "4",
+  check "-7 mod -2" {calc (num -7 mod num -2)} "1",
+  check "7/2 div 2/3" {calc (num "7/2" div num "2/3")} "5",
+  check "7/2 mod 2/3" {calc (num "7/2" mod num "2/3")} "1/6",
+  check "-7/2 div -2/3" {calc (num "-7/2" div num "-2/3")} "6",
+  check "-7/2 mod -2/3" {calc (num "-7/2" mod num "-2/3")} "1/2",
+  check "big div" {calc (num "-123456789012345678901234567890" div num "987654321987")} "-124999998748520314",
+  check "big mod" {calc (num "-123456789012345678901234567890" mod num "987654321987")} "341931776028",
+  % the other quotients: rounded down, up, towards 0, and the remainder of tdiv
+  check "fdiv 7 -2" {calc (fdiv (num 7) (num -2))} "-4",
+  check "cdiv 7 -2" {calc (cdiv (num 7) (num -2))} "-3",
+  check "tdiv 7 -2" {calc (tdiv (num 7) (num -2))} "-3",
+  check "rem 7 -2" {calc (rem (num 7) (num -2))} "1",
+  check "tdiv -7 2" {calc (tdiv (num -7) (num 2))} "-3",
+  check "rem -7 2" {calc (rem (num -7) (num 2))} "-1",
+  check "fdiv -7/2 2/3" {calc (fdiv (num "-7/2") (num "2/3"))} "-6",
+  check "cdiv -7/2 2/3" {calc (cdiv (num "-7/2") (num "2/3"))} "-5",
+  check "tdiv -7/2 2/3" {calc (tdiv (num "-7/2") (num "2/3"))} "-5",
+  check "rem -7/2 2/3" {calc (rem (num "-7/2") (num "2/3"))} "-1/6",
+  % integers
+  check "gcd" {calc (gcd (num -12) (num 18))} "6",
+  check "gcd 0 0" {calc (gcd (num 0) (num 0))} "0",
+  check "lcm" {calc (lcm (num -4) (num 6))} "12",
+  check "lcm 0" {calc (lcm (num 0) (num 6))} "0",
+  check "floor" {calc (floor (num "-7/2"))} "-4",
+  check "ceil" {calc (ceil (num "-7/2"))} "-3",
+  check "floor 5" {calc (floor (num 5))} "5",
+  check "truncate" {calc (truncate (num "-7/2"))} "-3",
+  check "round -7/2" {calc (round (num "-7/2"))} "-4",
+  check "round 5/2" {calc (round (num "5/2"))} "3",
+  check "round -5/3" {calc (round (num "-5/3"))} "-2",
+  check "round 7/3" {calc (round (num "7/3"))} "2",
+  check "sqrt 99" {calc (sqrt (num 99))} "9",
+  check "sqrt 10^40+1" {calc (sqrt (pow (num 10) 40 + num 1))} "100000000000000000000",
+  % floats
+  check "float_to_num 0.1" {calc (float_to_num 0.1)} "3602879701896397/36028797018963968",
+  check "float_to_num -2.5" {calc (float_to_num -2.5)} "-5/2",
+  (0.25 is num_to_float (num "1/4"), print "num_to_float ok"),
+  (F is num_to_float (num "1/3"), G is 1.0 / 3.0, F = G, print "num_to_float 1/3 ok"),
+  % tests
+  (num.integer {calc (num "4/2")}, not (num.integer {calc (num "1/2")}), print "integer ok"),
+  (num.even {calc (num -4)}, not (num.even {calc (num 3)}), not (num.even {calc (num "1/2")}), print "even ok"),
+  (num.odd {calc (pow (num 3) 50)}, not (num.odd {calc (num 0)}), print "odd ok"),
+  check "numerator" {calc (numerator (num "-6/4"))} "-3",
+  check "denominator" {calc (denominator (num "-6/4"))} "2",
+  check-int "sign" {calc (sign (num "-6/4"))} -1,
+  check-int "sign 0" {calc (sign (num 0))} 0,
+  % equality and order
+  ({calc (num "1/2")} = {calc (num 2 / num 4)}, print "= ok"),
+  (not ({calc (num "1/2")} = {calc (num "1/3")}), print "<> ok"),
+  (num "1/3" < num "1/2", num "1/2" > num "1/3", num "1/3" =< num "1/3", num "1/2" >= num "-1/2",
+   not (num "1/2" < num "1/3"), print "order ok"),
+  (num "100000000000000000000" > num "99999999999999999999", print "big order ok"),
+  % printing: the printed form gives back the number
+  X is num "-22/7", term_to_string X S, print "printed:" S,
+  (Y is (num "-22/7"), X = Y, print "read back ok"),
+  % the errors are tested by test_bignum.exe -errors
+  print "done".

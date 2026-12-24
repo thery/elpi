@@ -1,0 +1,12 @@
+; the stub of the plugin elpi-bignum (its documentation), installed next to
+; the META: accumulate "+elpi-bignum" reads it when the plugin is not loaded
+; (elpi-lsp). Promoted, as the stub of elpi-json
+(rule
+ (targets elpi-bignum.builtins.elpi)
+ (mode promote)
+ (action (with-stdout-to elpi-bignum.builtins.elpi (run src/gen_stub.exe))))
+
+(install
+ (package elpi-bignum)
+ (section lib)
+ (files elpi-bignum.builtins.elpi elpi.toml))

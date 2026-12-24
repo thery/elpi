@@ -1,0 +1,10 @@
+(library
+  (name elpi_bignum)
+  (public_name elpi-bignum)
+  (modules elpi_bignum)
+  (libraries elpi zarith))
+
+(executable
+  (name gen_stub)
+  (modules gen_stub)
+  (libraries elpi_bignum))

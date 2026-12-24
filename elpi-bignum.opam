@@ -1,0 +1,29 @@
+opam-version: "2.0"
+name: "elpi-bignum"
+maintainer: "Enrico Tassi <enrico.tassi@inria.fr>"
+authors: [ "Enrico Tassi" "Laurent Théry" ]
+license: "LGPL-2.1-or-later"
+homepage: "https://github.com/LPCIC/elpi"
+bug-reports: "https://github.com/LPCIC/elpi/issues"
+dev-repo: "git+https://github.com/LPCIC/elpi.git"
+synopsis: "Exact numbers of any size for Elpi (Zarith), as a plugin"
+description: """
+The plugin of the findlib package elpi-bignum: a program accumulates it with
+`accumulate "+elpi-bignum".`. It adds the type num of exact integers and
+rationals of any size (Zarith's Q, in lowest terms) and its operations in is:
++ - * / div mod ~ abs min max pow gcd lcm floor ceil numerator denominator
+sign, and the conversions num, num_to_int, num_to_string. On the web builds,
+link zarith_stubs_js (the JavaScript, and WebAssembly, runtime of Zarith).
+"""
+x-maintenance-intent: ["(latest)"]
+depends: [
+  "ocaml" {>= "4.14.0"}
+  "dune" {>= "3.17"}
+  "elpi" {= version}
+  "zarith" {>= "1.11"}
+]
+build: [
+  ["dune" "subst"] {dev}
+  ["dune" "build" "-p" name "-j" jobs]
+  ["dune" "runtest" "-p" name "-j" jobs "elpi-bignum"] {with-test}
+]

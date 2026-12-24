@@ -1,0 +1,34 @@
+(executable
+  (name test_bignum)
+  (modules test_bignum)
+  (libraries elpi_bignum))
+
+(rule
+ (deps ops.elpi (glob_files %{workspace_root}/elpi-bignum/*.elpi))
+ (action (with-stdout-to ops.output (run ./test_bignum.exe %{workspace_root}/elpi-bignum ops.elpi))))
+
+(rule
+ (action (with-stdout-to errors.output (run ./test_bignum.exe %{workspace_root}/elpi-bignum -errors))))
+
+(rule (alias runtest) (package elpi-bignum)
+ (action (diff ops.expected ops.output)))
+
+(rule (alias runtest) (package elpi-bignum)
+ (action (diff errors.expected errors.output)))
+
+; elpi -check-package elpi-bignum, as dune installs it in _build/install
+(executable
+  (name check_package)
+  (modules check_package)
+  (libraries elpi elpi.dynload))
+
+(rule
+ (package elpi-bignum)
+ (deps %{workspace_root}/elpi-bignum.install)
+ (action
+  (with-stdout-to check_package.output
+   (setenv OCAMLPATH %{workspace_root}/../install/default/lib
+    (run ./check_package.exe elpi-bignum)))))
+
+(rule (alias runtest) (package elpi-bignum)
+ (action (run grep -q "^+elpi-bignum  *ok (plugin loaded, stub up to date)" %{dep:check_package.output})))

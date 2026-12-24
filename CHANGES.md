@@ -11,6 +11,10 @@
     polymorphic `-` and the variant of `-` of a plugin), the only
     monomorphic one is chosen if the types of the arguments are known, the
     only polymorphic one otherwise; it used to be an error
+- elpi-bignum:
+  - New: the plugin of the package elpi-bignum (`accumulate "+elpi-bignum"`),
+    exact integers and rationals of any size on Zarith: the type `num` and
+    its operations in `is` (`num 3`, `num "-22/7"`, `+ - * / div mod`, ...)
 
 # v4.1.3 (december 2026)
 

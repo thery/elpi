@@ -1,0 +1,112 @@
+
+
+% Exact numbers of any size (Zarith): the plugin of the findlib package
+% elpi-bignum
+
+% license: GNU Lesser General Public License Version 2.1 or later
+
+% ------------------------------------------------------------------------
+
+% A num is an integer or a rational of any size, in lowest terms (an
+% integer is a rational of denominator 1), as OCaml's Num. In is: num 3 and
+% num "-22/7" are nums; num_to_string gives the decimal form of a num
+% ("-22/7") and num_to_int its int (an error if it is not an integer that
+% fits in an int); num_to_float gives the nearest float and float_to_num the
+% exact value of a finite float.
+
+% The operators + - * / div mod ~ abs min max pow floor ceil truncate sqrt
+% have a variant on num. / is the exact division; div and mod are the
+% Euclidean division, as Num's quo_num and mod_num, also for rationals: A =
+% B * (A div B) + A mod B, A div B an integer, 0 =< A mod B < |B|. The other
+% quotients (prefix: fdiv A B): fdiv (rounded down), cdiv (rounded up), tdiv
+% (towards 0, as div on int) and rem, the remainder of tdiv (as mod on int).
+% A division by 0 is an error.
+
+% floor, ceil, truncate and round (half away from 0) give the integer
+% parts of a num; sqrt is the integer square root (rounded down) of a non
+% negative integer. gcd and lcm take integers and give a non negative
+% integer; numerator and denominator give integers (the denominator is
+% positive), sign gives -1, 0 or 1.
+
+% < > =< >= compare nums and = is their equality. A num prints as (num
+% "3/4"), which, evaluated by is, gives back the same num.
+
+% exact numbers of any size, integers and rationals (Zarith's Q, in lowest
+% terms)
+data num.
+
+
+symb (+) : num -> num -> num = "num". 
+
+symb (-) : num -> num -> num = "num". 
+
+symb (*) : num -> num -> num = "num". 
+
+symb (/) : num -> num -> num = "num". 
+
+symb (div) : num -> num -> num = "num". 
+
+symb (mod) : num -> num -> num = "num". 
+
+symb (~) : num -> num = "num". 
+
+symb abs : num -> num = "num".
+
+symb min : num -> num -> num = "num".
+
+symb max : num -> num -> num = "num".
+
+symb pow : num -> int -> num = "num".
+
+symb gcd : num -> num -> num = "num".
+
+symb lcm : num -> num -> num = "num".
+
+symb fdiv : num -> num -> num = "num".
+
+symb cdiv : num -> num -> num = "num".
+
+symb tdiv : num -> num -> num = "num".
+
+symb rem : num -> num -> num = "num".
+
+symb floor : num -> num = "num".
+
+symb ceil : num -> num = "num".
+
+symb truncate : num -> num = "num".
+
+symb round : num -> num = "num".
+
+symb sqrt : num -> num = "num".
+
+symb numerator : num -> num = "num".
+
+symb denominator : num -> num = "num".
+
+symb sign : num -> int = "num".
+
+symb num : int -> num = "num.int".
+
+symb num : string -> num = "num.string".
+
+symb num_to_int : num -> int.
+
+symb num_to_string : num -> string.
+
+symb num_to_float : num -> float.
+
+symb float_to_num : float -> num.
+
+% [num.integer X] X is an integer
+builtin func num.integer num.
+
+% [num.even X] X is an even integer
+builtin func num.even num.
+
+% [num.odd X] X is an odd integer
+builtin func num.odd num.
+
+
+
+

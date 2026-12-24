@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [ master ]
 
-# Each component (elpi, ppx_elpi, elpi-lsp, elpi-json, the plugins) is built
+# Each component (elpi, ppx_elpi, elpi-lsp, elpi-json, elpi-bignum, the plugins) is built
 # and tested once on each OS, with the latest OCaml (job test); the web build
 # and the fatalwarnings build are on Linux only. The lowest supported OCaml
 # is checked by building everything, without tests (job build-lowest).
@@ -207,7 +207,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sed -i 's/-A/+A/' dune
-          opam exec -- dune build --profile dev @install @only-elpi @ppx_elpi/all @lsp/all @elpi-json/all
+          opam exec -- dune build --profile dev @install @only-elpi @ppx_elpi/all @lsp/all @elpi-json/all @elpi-bignum/all
 
   # The lowest supported OCaml: everything builds (no tests)
   build-lowest:
@@ -235,11 +235,11 @@ jobs:
           path: _opam
           key: opam-deps-lowest-${{ runner.os }}-4.14.x-${{ hashFiles('*.opam') }}-${{ steps.month.outputs.month }}
 
-      # yojson: elpi-json, a with-test dependency of elpi
+      # yojson, zarith: elpi-json, elpi-bignum, with-test dependencies of elpi
       - name: Install the dependencies
         run: |
           opam install ./elpi.opam ./ppx_elpi.opam ./elpi-lsp.opam --deps-only
-          opam install yojson
+          opam install yojson zarith
 
       - name: Build everything
         run: opam exec -- make world DUNE_OPTS=--verbose
