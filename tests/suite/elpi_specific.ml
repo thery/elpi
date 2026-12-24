@@ -366,6 +366,12 @@ let () = declare "notation_error"
   ~expectation:Test.(FailureOutput (Str.regexp "not supported by this parser"))
   ()
 
+let () = declare "int_literal_overflow"
+  ~source_elpi:"int_literal_overflow.elpi"
+  ~description:"integer literal too large for an int"
+  ~expectation:Test.(FailureOutput (Str.regexp "line 3, column 12.*\n.*Integer literal exceeds the range of representable integers of type int"))
+  ()
+
 let () = declare "printer"
   ~source_elpi:"printer.elpi"
   ~description:"printing infix"

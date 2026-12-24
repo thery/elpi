@@ -2,6 +2,11 @@
 
 - Runtime:
   - Fix: pruning of the same uvar on both sides (#517)
+- Parser:
+  - Fix: an integer constant too large for an `int` (e.g. `9223372036854775807`,
+    or from `2^30` in the web builds) is a parse error at its location, as in
+    OCaml: it used to stop Elpi with `Fatal error: exception
+    Failure("int_of_string")`
 
 # v4.1.3 (december 2026)
 

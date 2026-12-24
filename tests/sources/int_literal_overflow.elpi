@@ -1,0 +1,3 @@
+% an integer constant too large for an OCaml int is a parse error
+pred main.
+main :- X = 9223372036854775807, print X.
