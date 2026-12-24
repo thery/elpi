@@ -107,6 +107,12 @@ let () = declare "plugins"
   ~expectation:Test.(SuccessOutput (Str.regexp_string "all plugin cases ok"))
   ()
 
+let () = declare "cdata_compare"
+  ~source_dune:"cdata_compare.exe"
+  ~description:"< > =< >= on opaque data of the same type, with the compare of their declaration"
+  ~expectation:Test.(SuccessOutput (Str.regexp_string "cdata compare ok"))
+  ()
+
 let () = declare "late_globals"
   ~source_dune:"late_globals.exe"
   ~description:"global symbols, data types (also parametric), calc operations and builtins declared after Setup.init"

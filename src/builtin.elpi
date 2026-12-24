@@ -198,16 +198,20 @@ symb string_to_real : string -> float.
 
 %  -- Arithmetic tests --
 
-% [lt_ X Y] checks if X < Y. Works for string, int and float
+% [lt_ X Y] checks if X < Y. Works for string, int and float, and for opaque
+% data of the same type (with the compare of their type)
 builtin func lt_ A, A.
 
-% [gt_ X Y] checks if X > Y. Works for string, int and float
+% [gt_ X Y] checks if X > Y. Works for string, int and float, and for opaque
+% data of the same type (with the compare of their type)
 builtin func gt_ A, A.
 
-% [le_ X Y] checks if X =< Y. Works for string, int and float
+% [le_ X Y] checks if X =< Y. Works for string, int and float, and for
+% opaque data of the same type (with the compare of their type)
 builtin func le_ A, A.
 
-% [ge_ X Y] checks if X >= Y. Works for string, int and float
+% [ge_ X Y] checks if X >= Y. Works for string, int and float, and for
+% opaque data of the same type (with the compare of their type)
 builtin func ge_ A, A.
 
 func (>) A, A.

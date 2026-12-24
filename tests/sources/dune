@@ -27,3 +27,4 @@
 (executable (name builtin_constant) (modules builtin_constant) (libraries sepcomp str))
 (executable (name late_globals) (modules late_globals) (libraries sepcomp str))
 (executable (name plugins) (modules plugins) (libraries elpi str))
+(executable (name cdata_compare) (modules cdata_compare) (libraries sepcomp))

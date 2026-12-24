@@ -2,6 +2,10 @@
 
 - Runtime:
   - Fix: pruning of the same uvar on both sides (#517)
+- Builtins:
+  - Change: `<`, `>`, `=<` and `>=` also compare two opaque data of the same
+    type (other than int, float and string), with the `compare` of the
+    declaration of their type
 
 # v4.1.3 (december 2026)
 

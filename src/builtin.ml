@@ -546,7 +546,7 @@ builtin func pattern_match A -> A = "core".|};
   MLCode(Pred(pname,
     In(BuiltInData.poly "A","X",
     In(BuiltInData.poly "A","Y",
-    Read(unit_ctx,("checks if X " ^ psym ^ " Y. Works for string, int and float")))),
+    Read(unit_ctx,("checks if X " ^ psym ^ " Y. Works for string, int and float, and for opaque data of the same type (with the compare of their type)")))),
   (fun t1 t2 ~depth _ _ state ->
      let open RawOpaqueData in
      let t1 = look ~depth (Calc.eval ~depth state t1) in
@@ -559,6 +559,8 @@ builtin func pattern_match A -> A = "core".|};
             if p (out x) (out y) then () else raise No_clause
           else if ty2 string x y then let out = to_string in
             if p (out x) (out y) then () else raise No_clause
+          else if name x = name y then
+            if p (compare x y) 0 then () else raise No_clause
           else
         type_error ("Wrong arguments to " ^ psym ^ " (or to " ^ pname^ ")")
      | _ -> type_error ("Wrong arguments to " ^psym^ " (or to " ^pname^ ")"))),
